@@ -1,0 +1,27 @@
+- hosts: web
+  become: yes
+
+  tasks:
+    - name: Install Docker
+      yum:
+        name: docker
+        state: present
+
+    - name: Start Docker
+      service:
+        name: docker
+        state: started
+        enabled: yes
+
+    - name: Add ec2-user to docker group
+      user:
+        name: ec2-user
+        groups: docker
+        append: yes
+
+    - name: Pull Docker Image
+      command: docker pull kuldeepkochale/mysampleapp2
+
+    - name: Run Container
+      command: docker run -d -p 80:80 kuldeepkochale/mysampleapp2
+
